@@ -4,26 +4,26 @@
 class Gascity < Formula
   desc "Orchestration-builder SDK for multi-agent coding workflows"
   homepage "https://github.com/gastownhall/gascity"
-  version "1.5.1"
+  version "1.5.2"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/gastownhall/gascity/releases/download/v1.5.1/gascity_1.5.1_darwin_arm64.tar.gz"
-      sha256 "26c56827bf1606f19720bd26b52f910700ff2d7fb7e1801da12ed7679d2e02a2"
+      url "https://github.com/gastownhall/gascity/releases/download/v1.5.2/gascity_1.5.2_darwin_arm64.tar.gz"
+      sha256 "d4a568fd7cf6ba764f9bf9372612ab03adc32d7e8f51847e7f99343bbe3b85da"
     else
-      url "https://github.com/gastownhall/gascity/releases/download/v1.5.1/gascity_1.5.1_darwin_amd64.tar.gz"
-      sha256 "6aac6aa31c5fab4552ed2b3ef44909ebd5474d3424e0550116a9aa846d0ae2a3"
+      url "https://github.com/gastownhall/gascity/releases/download/v1.5.2/gascity_1.5.2_darwin_amd64.tar.gz"
+      sha256 "b94cfc82e4f533b12354343a42ada96c9bcc11d71c3ef09b7f944dd32bbd909b"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/gastownhall/gascity/releases/download/v1.5.1/gascity_1.5.1_linux_arm64.tar.gz"
-      sha256 "e75083c01562b1a66cb1931c336139693f51effa0e48dc91c402556bddf50e72"
+      url "https://github.com/gastownhall/gascity/releases/download/v1.5.2/gascity_1.5.2_linux_arm64.tar.gz"
+      sha256 "0ba00f138e87f0cfb11bae447ee1b6ea7aa92bdd79111ccfa588e52b697c3044"
     else
-      url "https://github.com/gastownhall/gascity/releases/download/v1.5.1/gascity_1.5.1_linux_amd64.tar.gz"
-      sha256 "3a405a5455eb6216f7f65d4516a614e4913d83bc8964df8800e0533ab2d40044"
+      url "https://github.com/gastownhall/gascity/releases/download/v1.5.2/gascity_1.5.2_linux_amd64.tar.gz"
+      sha256 "b83a3b0d43ccc914f3d8df3504c3061641daeed4a9c036069b789c75f8f7fd7d"
     end
   end
 
@@ -51,6 +51,11 @@ class Gascity < Formula
       Get started:
         gc init <city-path>      # create a new city
         gc start <city-path>     # start an existing city
+
+      Gas City 1.5.2 supports bd 1.3.x and 1.4.x. Moving to bd 1.4
+      migrates every beads store one-way: read the 1.5.2 release
+      notes first. With bd 1.4 installed, gc start prints the
+      migration steps for each store that needs them.
     EOS
   end
 
