@@ -4,26 +4,26 @@
 class Gascity < Formula
   desc "Orchestration-builder SDK for multi-agent coding workflows"
   homepage "https://github.com/gastownhall/gascity"
-  version "1.5.3"
+  version "1.6.0"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/gastownhall/gascity/releases/download/v1.5.3/gascity_1.5.3_darwin_arm64.tar.gz"
-      sha256 "2c3738cce205dd66386b07864c748ef946ea33bea09954447b2652bf1d1e60ab"
+      url "https://github.com/gastownhall/gascity/releases/download/v1.6.0/gascity_1.6.0_darwin_arm64.tar.gz"
+      sha256 "9fadded98eb8337e14147269c10dda46d8508a9d5a237149260933939a37de7a"
     else
-      url "https://github.com/gastownhall/gascity/releases/download/v1.5.3/gascity_1.5.3_darwin_amd64.tar.gz"
-      sha256 "040bf7266055e9a4a376878f286f6e1706503ee89eb3c8125ffd1e98ef106a1a"
+      url "https://github.com/gastownhall/gascity/releases/download/v1.6.0/gascity_1.6.0_darwin_amd64.tar.gz"
+      sha256 "deede8dddad45e7484a6003e1af3009e788b790c579c191042d7bf3e171a1557"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/gastownhall/gascity/releases/download/v1.5.3/gascity_1.5.3_linux_arm64.tar.gz"
-      sha256 "adbc8e08dbe8df347400fc8be7c2b0e9eb947e1394b55bf3aef2f1b877eaf691"
+      url "https://github.com/gastownhall/gascity/releases/download/v1.6.0/gascity_1.6.0_linux_arm64.tar.gz"
+      sha256 "043ae309e0bafcfe804f4042105a506a52323ae7f5e2909f34d0af5c995e221c"
     else
-      url "https://github.com/gastownhall/gascity/releases/download/v1.5.3/gascity_1.5.3_linux_amd64.tar.gz"
-      sha256 "4399a4e926cf75338978a0cc0ac29f90448549cc3f61d8947f14672b6b73e4bb"
+      url "https://github.com/gastownhall/gascity/releases/download/v1.6.0/gascity_1.6.0_linux_amd64.tar.gz"
+      sha256 "4e4436e59c881c69ae0a116645d34e122b188e47e2649c584cf0a78c8d0f399a"
     end
   end
 
@@ -36,7 +36,7 @@ class Gascity < Formula
   end
 
   def install
-    bin.install "gc"
+    bin.install "gc", "gc-osc7501", "gc-write-mint"
   end
 
   def caveats
@@ -51,15 +51,11 @@ class Gascity < Formula
       Get started:
         gc init <city-path>      # create a new city
         gc start <city-path>     # start an existing city
-
-      Gas City 1.5.3 supports bd 1.3.x and 1.4.x. Moving to bd 1.4
-      migrates every beads store one-way: read the 1.5.2 release
-      notes first. With bd 1.4 installed, gc start prints the
-      migration steps for each store that needs them.
     EOS
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/gc version")
+    system "#{bin}/gc-osc7501", "version"
   end
 end
