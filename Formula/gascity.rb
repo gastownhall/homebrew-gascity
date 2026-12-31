@@ -4,26 +4,26 @@
 class Gascity < Formula
   desc "Orchestration-builder SDK for multi-agent coding workflows"
   homepage "https://github.com/gastownhall/gascity"
-  version "1.6.0"
+  version "1.6.1"
   license "MIT"
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/gastownhall/gascity/releases/download/v1.6.0/gascity_1.6.0_darwin_arm64.tar.gz"
-      sha256 "9fadded98eb8337e14147269c10dda46d8508a9d5a237149260933939a37de7a"
+      url "https://github.com/gastownhall/gascity/releases/download/v1.6.1/gascity_1.6.1_darwin_arm64.tar.gz"
+      sha256 "a3c92bc17bbd854fae59c1a151abc34c9904940f4475013a675c23635a3f439b"
     else
-      url "https://github.com/gastownhall/gascity/releases/download/v1.6.0/gascity_1.6.0_darwin_amd64.tar.gz"
-      sha256 "deede8dddad45e7484a6003e1af3009e788b790c579c191042d7bf3e171a1557"
+      url "https://github.com/gastownhall/gascity/releases/download/v1.6.1/gascity_1.6.1_darwin_amd64.tar.gz"
+      sha256 "ce8e46859cab397103545cf7285e8f8617be42fd438eb164c274c8130f4ddda4"
     end
   end
 
   on_linux do
     if Hardware::CPU.arm?
-      url "https://github.com/gastownhall/gascity/releases/download/v1.6.0/gascity_1.6.0_linux_arm64.tar.gz"
-      sha256 "043ae309e0bafcfe804f4042105a506a52323ae7f5e2909f34d0af5c995e221c"
+      url "https://github.com/gastownhall/gascity/releases/download/v1.6.1/gascity_1.6.1_linux_arm64.tar.gz"
+      sha256 "62f1392715443e610423a86ae70fe0039786cb47c5ce4a128d826775fc22e478"
     else
-      url "https://github.com/gastownhall/gascity/releases/download/v1.6.0/gascity_1.6.0_linux_amd64.tar.gz"
-      sha256 "4e4436e59c881c69ae0a116645d34e122b188e47e2649c584cf0a78c8d0f399a"
+      url "https://github.com/gastownhall/gascity/releases/download/v1.6.1/gascity_1.6.1_linux_amd64.tar.gz"
+      sha256 "25069ca7885f439aec91cd4da21d09bca530775d89bbda907c56c6078068a094"
     end
   end
 
